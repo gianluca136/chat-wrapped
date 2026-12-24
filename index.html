@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Chat Wrapped — Il Wrapped del tuo gruppo</title>
     <meta name="description" content="Scopri chi scrive di più, chi è il nottambulo e chi risponde in fretta nel tuo gruppo WhatsApp. Statistiche divertenti e una card da condividere." />
+    <meta name="theme-color" content="#0b0618" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Chat Wrapped" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="stylesheet" href="/src/styles.css" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>" />
   </head>
   <body>
@@ -17,7 +25,7 @@
         <div class="panel" id="dropPanel">
           <label for="groupName">Nome del gruppo (facoltativo)</label>
           <input id="groupName" type="text" maxlength="40" placeholder="Es. I Disperati 🍕" autocomplete="off" />
-          <input id="fileInput" type="file" accept=".txt,text/plain" hidden />
+          <input id="fileInput" type="file" hidden />
           <button id="uploadBtn" class="btn primary" type="button">📂 Carica la chat (.txt)</button>
           <button id="sampleBtn" class="btn ghost" type="button">🎲 Prova con una chat di esempio</button>
           <p class="privacy">🔒 I messaggi vengono letti solo sul tuo dispositivo. Niente viene inviato online.</p>

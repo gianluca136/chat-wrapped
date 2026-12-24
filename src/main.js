@@ -1,4 +1,3 @@
-import "./styles.css";
 import { parseChat } from "./parse.js";
 import {
   buildStats,
@@ -361,6 +360,10 @@ function resetToLanding() {
 async function handleFile(file) {
   if (!file) return;
   errorEl.hidden = true;
+  if (/\.zip$/i.test(file.name || "")) {
+    showError("Questo è un file .zip (con foto e audio). Torna su WhatsApp, esporta di nuovo la chat e scegli Senza media.");
+    return;
+  }
   try {
     const text = await file.text();
     startFromText(text, groupInput.value);
@@ -378,7 +381,7 @@ fileInput.addEventListener("change", () => {
 sampleBtn.addEventListener("click", async () => {
   errorEl.hidden = true;
   try {
-    const res = await fetch(`${import.meta.env.BASE_URL}sample-chat.txt`);
+    const res = await fetch(`sample-chat.txt`);
     if (!res.ok) throw new Error("fetch failed");
     const text = await res.text();
     if (!groupInput.value.trim()) groupInput.value = "I Disperati 🍕";
@@ -414,3 +417,10 @@ window.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") goTo(state.index + 1);
   if (e.key === "ArrowLeft") goTo(state.index - 1);
 });
+
+// PWA: service worker for offline use and install prompt.
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  });
+}

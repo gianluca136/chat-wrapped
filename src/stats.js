@@ -11,6 +11,18 @@ const FILLER_RE = /^(?:a?h(?:a|e|i|o){2,}|eh{2,}|ih{2,}|oh{2,}|lol+|xd+|ahah+|eh
 
 const EMOJI_RE = /\p{Extended_Pictographic}(\uFE0F)?/gu;
 
+function topEntries(map, n) {
+  return [...map.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, n)
+    .map(([key, count]) => ({ [map === emojiMap ? "emoji" : "word"]: key, count }));
+}
+
+// Small trick: tag emoji maps so topEntries can name the field correctly.
+const emojiMap = { __emoji: true };
+function makeEmojiMap() {
+  return new Map();
+}
 function topEmoji(map, n) {
   return [...map.entries()]
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
@@ -50,7 +62,7 @@ export function buildStats(messagesAll, groupName = "Il tuo gruppo") {
         allWords: 0,
         night: 0,
         wordsMap: new Map(),
-        emojisMap: new Map(),
+        emojisMap: makeEmojiMap(),
         longestMessage: { text: "", words: 0 },
         gaps: [],
         streakMax: 0,
@@ -130,8 +142,9 @@ export function buildStats(messagesAll, groupName = "Il tuo gruppo") {
 
     const emojis = m.text.match(EMOJI_RE) || [];
     for (const e of emojis) {
-      s.emojisMap.set(e, (s.emojisMap.get(e) || 0) + 1);
-      globalEmojis.set(e, (globalEmojis.get(e) || 0) + 1);
+      const key = e;
+      s.emojisMap.set(key, (s.emojisMap.get(key) || 0) + 1);
+      globalEmojis.set(key, (globalEmojis.get(key) || 0) + 1);
     }
 
     prev = m;
