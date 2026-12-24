@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Chat Wrapped — Il Wrapped del tuo gruppo</title>
+    <meta name="description" content="Scopri chi scrive di più, chi è il nottambulo e chi risponde in fretta nel tuo gruppo WhatsApp. Statistiche divertenti e una card da condividere." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>" />
+  </head>
+  <body>
+    <main>
+      <section id="landing" class="landing">
+        <div class="badge">✨ Chat Wrapped</div>
+        <h1>Scopri chi è il <span class="grad">vero protagonista</span> del tuo gruppo.</h1>
+        <p class="lead">Carica l'esportazione di una chat di gruppo di WhatsApp e ottieni statistiche divertenti, più una card da condividere.</p>
+
+        <div class="panel" id="dropPanel">
+          <label for="groupName">Nome del gruppo (facoltativo)</label>
+          <input id="groupName" type="text" maxlength="40" placeholder="Es. I Disperati 🍕" autocomplete="off" />
+          <input id="fileInput" type="file" accept=".txt,text/plain" hidden />
+          <button id="uploadBtn" class="btn primary" type="button">📂 Carica la chat (.txt)</button>
+          <button id="sampleBtn" class="btn ghost" type="button">🎲 Prova con una chat di esempio</button>
+          <p class="privacy">🔒 I messaggi vengono letti solo sul tuo dispositivo. Niente viene inviato online.</p>
+          <p id="error" class="error" role="alert" hidden></p>
+        </div>
+
+        <details class="howto">
+          <summary>Come esportare la chat da WhatsApp</summary>
+          <ol>
+            <li>Apri la chat del gruppo su WhatsApp.</li>
+            <li>Tocca il nome del gruppo in alto, poi il menu ⋮ (o ⋯ su iPhone).</li>
+            <li>Scegli <strong>Altro</strong> → <strong>Esporta chat</strong> → <strong>Senza media</strong>.</li>
+            <li>Salva il file <code>.txt</code> e caricalo qui sopra.</li>
+          </ol>
+        </details>
+      </section>
+
+      <section id="story" class="story-wrap" hidden>
+        <div class="story" id="storyCard" data-accent="violet">
+          <div class="progress" id="progress" aria-hidden="true"></div>
+          <div class="card-body" id="cardBody"></div>
+        </div>
+        <div class="controls">
+          <button id="prevBtn" class="btn small ghost" type="button">← Indietro</button>
+          <span id="stepLabel" class="step"></span>
+          <button id="nextBtn" class="btn small primary" type="button">Avanti →</button>
+        </div>
+        <button id="restartBtn" class="btn tiny ghost back-home" type="button">↺ Nuova chat</button>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
